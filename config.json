@@ -1,0 +1,7 @@
+{
+  "players": [],
+  "games": [
+    { "id": "thulla", "name": "Thulla", "type": "position" },
+    { "id": "krillion", "name": "Krillion", "type": "score" }
+  ]
+}

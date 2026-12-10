@@ -1,0 +1,24 @@
+name: Guard log
+on:
+  push:
+    branches: [main]
+    paths: [log.json]
+permissions:
+  contents: write
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check the log only grew
+        run: node guard.js "${{ github.event.before }}"
+      - name: Undo a bad change
+        if: failure()
+        run: |
+          git config user.name "log-guard"
+          git config user.email "log-guard@users.noreply.github.com"
+          git checkout "${{ github.event.before }}" -- log.json
+          git commit -m "Guard: undo edit to earlier log entries"
+          git push
