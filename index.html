@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11151d">
+<title>Patakha and Co.</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #11151d; --panel: #171c27; --panel2: #1f2535; --line: #2a3142;
+    --text: #eceef3; --muted: #959eb2; --red: #b9434d; --red2: #cf5560;
+    --r: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(60% 38% at 12% 0%, #1e2b48 0%, transparent 70%),
+      radial-gradient(45% 30% at 100% 6%, #3b1e2b 0%, transparent 70%),
+      var(--bg);
+    background-repeat: no-repeat;
+  }
+  .page { max-width: 760px; margin: 0 auto; padding: 28px 16px 56px; }
+  header { margin-bottom: 18px; }
+  h1 { margin: 0; font-size: clamp(1.8rem, 6.5vw, 2.4rem); font-weight: 750; letter-spacing: -0.025em; line-height: 1.1; }
+  .sub { margin: 6px 0 0; color: var(--muted); }
+  h2 { font-size: 1.05rem; margin: 0 0 12px; font-weight: 650; }
+  h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.88rem; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+  /* glass: only used on the menu bar and the confirm dialog */
+  .glass {
+    position: relative; border-radius: var(--r);
+    background: rgba(34, 42, 62, 0.55); border: 1px solid rgba(255, 255, 255, 0.09);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass { background: #1f2535; } }
+  .glass::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0.2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .glass > * { position: relative; }
+
+  nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; margin-bottom: 14px; }
+  .tab { flex: 0 0 auto; border: 0; background: transparent; color: var(--muted); padding: 9px 14px; border-radius: 10px; font: inherit; cursor: pointer; }
+  .tab:hover { color: var(--text); }
+  .tab.on { background: var(--red); color: #fff; }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; margin-bottom: 14px; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+  select, input {
+    width: 100%; font: inherit; color: var(--text); background: #131823; border: 1px solid var(--line);
+    border-radius: 10px; padding: 9px 11px; min-height: 42px;
+  }
+  select:focus, input:focus { outline: 2px solid rgba(207, 85, 96, 0.55); outline-offset: 1px; }
+  .btn { font: inherit; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px; background: var(--red); color: #fff; }
+  .btn:hover { background: var(--red2); }
+  .btn:disabled { background: var(--panel2); color: var(--muted); cursor: default; }
+  .btn.ghost { background: var(--panel2); color: var(--text); }
+  .btn.ghost:hover { background: #283049; }
+  .btn.small { padding: 5px 10px; font-size: 0.85rem; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; }
+  .row > .grow { flex: 1 1 160px; }
+
+  .seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 3px; margin-bottom: 6px; max-width: 100%; overflow-x: auto; }
+  .seg button { border: 0; background: transparent; color: var(--muted); font: inherit; padding: 7px 14px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
+  .seg button.on { background: #2d3652; color: var(--text); }
+  .cap { margin: 0 0 14px 2px; color: var(--muted); font-size: 0.88rem; }
+
+  .tbl { border: 1px solid var(--line); border-radius: var(--r); overflow-x: auto; background: var(--panel); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 500; font-size: 0.8rem; color: var(--muted); padding: 10px 12px; white-space: nowrap; }
+  td { padding: 11px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+  td.n, th.n { text-align: right; }
+  .rk { color: var(--muted); width: 2.2em; }
+  .rk.first { color: var(--red2); font-weight: 700; }
+  tr.void td { text-decoration: line-through; opacity: 0.5; }
+  tr.void td:last-child { text-decoration: none; }
+
+  #status { display: none; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; }
+  .warn { background: #3a1d24; border: 1px solid #6b2c37; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; }
+  ul.plain { margin: 0 0 12px; padding-left: 1.1em; }
+
+  .overlay { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(7, 9, 13, 0.6); }
+  .dialog { width: min(420px, 100%); padding: 20px; background: rgba(30, 37, 56, 0.72); }
+  .dialog .entry { font-weight: 600; margin: 12px 0 16px; }
+  .actions { display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Patakha and Co.</h1>
+    <p class="sub">Rankings &amp; bragging rights</p>
+  </header>
+  <nav class="glass" id="nav"></nav>
+  <div id="status"></div>
+  <div id="app">Loading...</div>
+</div>
+<div id="confirm"></div>
+
+<script>
+var CONFIG = { players: [], games: [] }, LOG = [], CHAIN = { ok: true, n: 0 };
+var view = 'board', addGid = null, addDate = '', LOGIN = '';
+var lb = { game: '', period: 'month', view: 'player', order: 'best', player: '', basis: 'total' };
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } return ''; }
+function msg(t) { var s = $('status'); s.textContent = t || ''; s.style.display = t ? 'block' : 'none'; }
+function pad(n) { return String(n).padStart(2, '0'); }
+function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function fmtDate(ds) { var p = ds.split('-'); return p[2] + '/' + p[1] + '/' + p[0].slice(2); }
+function fmtDateTime(iso) { var d = new Date(iso); return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + String(d.getFullYear()).slice(2) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function ord(n) { return n === 1 ? '1st' : n === 2 ? '2nd' : '3rd'; }
+
+function guessRepo() {
+  var p = location.pathname.split('/')[1];
+  return location.hostname.endsWith('.github.io') && p ? location.hostname.split('.')[0] + '/' + p : '';
+}
+var CFG = { repo: ls('repo') || guessRepo(), token: ls('token') };
+function api(path) { return 'https://api.github.com/repos/' + CFG.repo + '/contents/' + path; }
+
+/* ---------- hash chain (so old entries can't be quietly changed) ---------- */
+async function sha(s) {
+  var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+}
+function payload(e) {
+  return JSON.stringify([e.prev, e.id, e.type, e.game ?? null, e.date, e.positions ?? null, e.player ?? null,
+    e.score ?? null, e.voidId ?? null, e.reason ?? null, e.addedBy, e.addedAt]);
+}
+async function verify(list) {
+  var prev = '0';
+  for (var i = 0; i < list.length; i++) {
+    var e = list[i];
+    if (e.prev !== prev || e.hash !== await sha(payload(e))) return { ok: false, bad: i + 1, n: list.length };
+    prev = e.hash;
+  }
+  return { ok: true, n: list.length };
+}
+async function seal(list, e) {
+  e.id = list.length + 1;
+  e.prev = list.length ? list[list.length - 1].hash : '0';
+  e.addedBy = LOGIN;
+  e.addedAt = new Date().toISOString();
+  e.hash = await sha(payload(e));
+  return e;
+}
+
+/* ---------- loading and saving (GitHub is the database) ---------- */
+async function fetchJson(path) {
+  if (CFG.repo) {
+    var h = { Accept: 'application/vnd.github.raw+json' };
+    if (CFG.token) h.Authorization = 'Bearer ' + CFG.token;
+    var r = await fetch(api(path), { headers: h, cache: 'no-store' });
+    if (r.ok) return r.json();
+  }
+  var r2 = await fetch(path, { cache: 'no-store' });
+  if (!r2.ok) throw new Error(path + ' not found');
+  return r2.json();
+}
+async function load() {
+  try { CONFIG = await fetchJson('config.json'); LOG = await fetchJson('log.json'); CHAIN = await verify(LOG); }
+  catch (e) { msg('Could not load data: ' + e.message); }
+}
+async function ensureLogin() {
+  if (LOGIN) return;
+  var r = await fetch('https://api.github.com/user', { headers: { Authorization: 'Bearer ' + CFG.token } });
+  if (!r.ok) throw new Error('Token not accepted. Check Settings.');
+  LOGIN = (await r.json()).login;
+}
+async function save(path, fn, message) {
+  var h = { Authorization: 'Bearer ' + CFG.token, Accept: 'application/vnd.github+json' };
+  for (var i = 0; i < 3; i++) {
+    var r = await fetch(api(path), { headers: h, cache: 'no-store' });
+    if (!r.ok) throw new Error('Could not read ' + path + ' (' + r.status + ')');
+    var f = await r.json();
+    var cur = JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g, '')))));
+    await fn(cur);
+    var body = btoa(unescape(encodeURIComponent(JSON.stringify(cur, null, 2) + '\n')));
+    var w = await fetch(api(path), { method: 'PUT', headers: h, body: JSON.stringify({ message: message, content: body, sha: f.sha }) });
+    if (w.ok) return cur;
+    if (w.status !== 409 && w.status !== 422) throw new Error('Save failed (' + w.status + '). Does your token have write access?');
+  }
+  throw new Error('Someone else saved at the same time. Try again.');
+}
+async function doSave(path, fn, message) {
+  if (!CFG.repo || !CFG.token) return msg('Set the repo and your token in Settings first.');
+  msg('Saving...');
+  try {
+    await ensureLogin();
+    var cur = await save(path, fn, message);
+    if (path === 'log.json') { LOG = cur; CHAIN = await verify(LOG); } else { CONFIG = cur; }
+    msg('Saved.');
+    render();
+  } catch (err) { msg(err.message); }
+}
+
+/* ---------- 5-second confirmation ---------- */
+var timer = null;
+function askConfirm(html, label, fn) {
+  clearInterval(timer);
+  var n = 5;
+  $('confirm').innerHTML = '<div class="overlay"><div class="dialog glass"><h3>Check this carefully</h3>' +
+    '<p class="muted small">Once it is added it cannot be edited.</p><p class="entry">' + html + '</p>' +
+    '<div class="actions"><button class="btn" id="cy" disabled>Wait 5...</button><button class="btn ghost" onclick="cancelConfirm()">Cancel</button></div></div></div>';
+  timer = setInterval(function () {
+    n--;
+    var b = $('cy');
+    if (!b) { clearInterval(timer); return; }
+    if (n > 0) { b.textContent = 'Wait ' + n + '...'; return; }
+    clearInterval(timer);
+    b.disabled = false; b.textContent = label;
+    b.onclick = function () { cancelConfirm(); fn(); };
+  }, 1000);
+}
+function cancelConfirm() { clearInterval(timer); $('confirm').innerHTML = ''; }
+
+/* ---------- helpers ---------- */
+function voidedIds(list) { var v = {}; list.forEach(function (e) { if (e.type === 'void') v[e.voidId] = e.reason; }); return v; }
+function resultsOf(list) { var v = voidedIds(list); return list.filter(function (e) { return e.type === 'result' && !v[e.id]; }); }
+function gname(id) { var g = CONFIG.games.find(function (x) { return x.id === id; }); return g ? g.name : id; }
+function body(e) {
+  if (e.type === 'void') return 'Voided #' + e.voidId + ' (' + e.reason + ')';
+  return e.positions ? '1st ' + e.positions[0] + ', 2nd ' + e.positions[1] + ', 3rd ' + e.positions[2] : e.player + ' scored ' + e.score;
+}
+function describe(e) { return e.type === 'void' ? body(e) : gname(e.game) + ', ' + fmtDate(e.date) + ': ' + body(e); }
+function daysAgo(ds) {
+  var p = ds.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), t = new Date();
+  t = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  return Math.round((t - d) / 86400000);
+}
+function inPeriod(ds, period) {
+  if (period === 'all') return true;
+  var n = daysAgo(ds), lim = { day: 1, week: 7, month: 30 }[period];
+  return n >= 0 && n < lim;
+}
+function opts(list, sel, blank) {
+  return (blank ? '<option value="">' + blank + '</option>' : '') + list.map(function (o) {
+    var v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o;
+    return '<option value="' + esc(v) + '"' + (v === sel ? ' selected' : '') + '>' + esc(l) + '</option>';
+  }).join('');
+}
+
+/* ---------- views ---------- */
+function go(v) { view = v; msg(''); render(); }
+function render() {
+  var tabs = [['board', 'Leaderboard'], ['add', 'Add result'], ['log', 'Log'], ['manage', 'Manage'], ['settings', 'Settings']];
+  $('nav').innerHTML = tabs.map(function (t) {
+    return '<button class="tab' + (view === t[0] ? ' on' : '') + '" onclick="go(\'' + t[0] + '\')">' + esc(t[1]) + '</button>';
+  }).join('');
+  var warn = CHAIN.ok ? '' : '<div class="warn">The log failed its integrity check at entry #' + CHAIN.bad + '. Earlier entries may have been changed.</div>';
+  $('app').innerHTML = warn + { board: vBoard, add: vAdd, log: vLog, manage: vManage, settings: vSettings }[view]();
+}
+
+function vBoard() {
+  if (!CONFIG.games.length) return '<div class="card">No games yet. Add one under Manage.</div>';
+  var g = CONFIG.games.find(function (x) { return x.id === lb.game; }) || CONFIG.games[0];
+  lb.game = g.id;
+  var isPos = g.type === 'position';
+  var list = resultsOf(LOG).filter(function (e) { return e.game === g.id && inPeriod(e.date, lb.period); });
+  var labels = { day: 'Day', week: 'Week', month: 'Month', all: 'All time' };
+  var caps = { day: 'Last 24 hours', week: 'Last 7 days', month: 'Last 30 days', all: 'Everything logged' };
+
+  var h = '<div class="seg">' + Object.keys(labels).map(function (k) {
+    return '<button class="' + (lb.period === k ? 'on' : '') + '" onclick="lb.period=\'' + k + '\';render()">' + labels[k] + '</button>';
+  }).join('') + '</div><p class="cap">' + caps[lb.period] + '</p>';
+
+  h += '<div class="card"><div class="fields">' +
+    '<div><label>Game</label><select onchange="lb.game=this.value;render()">' + opts(CONFIG.games.map(function (x) { return [x.id, x.name]; }), g.id) + '</select></div>' +
+    '<div><label>Player</label><select onchange="lb.player=this.value;render()">' + opts(CONFIG.players, lb.player, 'All players') + '</select></div>' +
+    '<div><label>Show</label><select onchange="lb.view=this.value;render()">' + opts([['player', 'Score by player'], ['game', 'Score by game']], lb.view) + '</select></div>' +
+    '<div><label>Order</label><select onchange="lb.order=this.value;render()">' + opts([['best', 'Best to worst'], ['worst', 'Worst to best']], lb.order) + '</select></div>' +
+    (!isPos && lb.view === 'player' ? '<div><label>Rank players by</label><select onchange="lb.basis=this.value;render()">' + opts([['total', 'Total score'], ['avg', 'Average score'], ['best', 'Best single day']], lb.basis) + '</select></div>' : '') +
+    '</div></div>';
+
+  var dir = lb.order === 'best' ? 1 : -1, rows = '', head = '';
+
+  if (lb.view === 'player') {
+    var t = {};
+    list.forEach(function (e) {
+      if (isPos) e.positions.forEach(function (p, i) { t[p] = t[p] || { n: 0, s: 0, w: 0 }; t[p].n++; t[p].s += i + 1; if (i === 0) t[p].w++; });
+      else { t[e.player] = t[e.player] || { n: 0, total: 0, best: -Infinity }; t[e.player].n++; t[e.player].total += e.score; t[e.player].best = Math.max(t[e.player].best, e.score); }
+    });
+    var val = function (p) { return isPos ? t[p].s / t[p].n : lb.basis === 'avg' ? t[p].total / t[p].n : lb.basis === 'best' ? t[p].best : t[p].total; };
+    var names = Object.keys(t).sort(function (a, b) { return (isPos ? val(a) - val(b) : val(b) - val(a)) || t[b].n - t[a].n || a.localeCompare(b); });
+    var ranked = names.map(function (p, i) { return { p: p, rank: i + 1 }; });
+    if (lb.order === 'worst') ranked.reverse();
+    if (lb.player) ranked = ranked.filter(function (r) { return r.p === lb.player; });
+    head = isPos ? '<th>#</th><th>Player</th><th class="n">Avg position</th><th class="n">Games</th><th class="n">1st places</th>'
+      : '<th>#</th><th>Player</th><th class="n">Total</th><th class="n">Average</th><th class="n">Best</th><th class="n">Days</th>';
+    ranked.forEach(function (r) {
+      var p = r.p, x = t[p];
+      rows += '<tr><td class="rk' + (r.rank === 1 ? ' first' : '') + '">' + r.rank + '</td><td>' + esc(p) + '</td>' +
+        (isPos ? '<td class="n">' + (x.s / x.n).toFixed(2) + '</td><td class="n">' + x.n + '</td><td class="n">' + x.w + '</td>'
+          : '<td class="n">' + x.total + '</td><td class="n">' + (x.total / x.n).toFixed(1) + '</td><td class="n">' + x.best + '</td><td class="n">' + x.n + '</td>') + '</tr>';
+    });
+  } else {
+    var flat = [];
+    list.forEach(function (e) {
+      if (isPos) e.positions.forEach(function (p, i) { flat.push({ p: p, v: i + 1, d: e.date }); });
+      else flat.push({ p: e.player, v: e.score, d: e.date });
+    });
+    if (lb.player) flat = flat.filter(function (r) { return r.p === lb.player; });
+    flat.sort(function (a, b) { return (isPos ? a.v - b.v : b.v - a.v) * dir || (a.d < b.d ? 1 : a.d > b.d ? -1 : 0); });
+    head = '<th>#</th><th>Player</th><th class="n">' + (isPos ? 'Position' : 'Score') + '</th><th class="n">Date</th>';
+    flat.forEach(function (r, i) {
+      rows += '<tr><td class="rk' + (i === 0 ? ' first' : '') + '">' + (i + 1) + '</td><td>' + esc(r.p) + '</td><td class="n">' + (isPos ? ord(r.v) : r.v) + '</td><td class="n">' + fmtDate(r.d) + '</td></tr>';
+    });
+  }
+  if (!rows) rows = '<tr><td colspan="6" class="muted">No results for this selection.</td></tr>';
+  return h + '<div class="tbl"><table><tr>' + head + '</tr>' + rows + '</table></div>' +
+    (isPos ? '<p class="cap" style="margin-top:10px">Lower position is better. Only 1st, 2nd and 3rd are counted.</p>' : '');
+}
+
+function vAdd() {
+  if (!CONFIG.games.length) return '<div class="card">Add a game first.</div>';
+  if (!CONFIG.players.length) return '<div class="card">Add some players first under Manage.</div>';
+  var g = CONFIG.games.find(function (x) { return x.id === addGid; }) || CONFIG.games[0];
+  addGid = g.id;
+  var po = opts(CONFIG.players, '', 'Choose...');
+  var h = '<div class="card"><h2>Add result</h2><div class="fields">' +
+    '<div><label>Game</label><select onchange="addDate=$(\'ad\').value;addGid=this.value;render()">' + opts(CONFIG.games.map(function (x) { return [x.id, x.name]; }), g.id) + '</select></div>' +
+    '<div><label>Date</label><input type="date" id="ad" value="' + (addDate || ymd(new Date())) + '"></div>';
+  if (g.type === 'position') {
+    h += '<div><label>1st</label><select id="p1">' + po + '</select></div><div><label>2nd</label><select id="p2">' + po + '</select></div><div><label>3rd</label><select id="p3">' + po + '</select></div>';
+  } else {
+    h += '<div><label>Player</label><select id="p1">' + po + '</select></div><div><label>Score</label><input type="number" id="sc" inputmode="numeric"></div>';
+  }
+  return h + '</div><p style="margin-top:14px"><button class="btn" onclick="submitAdd()">Review result</button></p></div>';
+}
+
+function submitAdd() {
+  var g = CONFIG.games.find(function (x) { return x.id === addGid; }), d = $('ad').value;
+  if (!d) return msg('Pick a date.');
+  addDate = d;
+  var e = { type: 'result', game: g.id, date: d };
+  if (g.type === 'position') {
+    var ps = [$('p1').value, $('p2').value, $('p3').value];
+    if (ps.indexOf('') >= 0) return msg('Choose all three positions.');
+    if (new Set(ps).size < 3) return msg('The same person is chosen twice.');
+    e.positions = ps;
+  } else {
+    var p = $('p1').value, s = $('sc').value;
+    if (!p || s === '') return msg('Choose a player and enter a score.');
+    e.player = p; e.score = Number(s);
+  }
+  msg('');
+  askConfirm(esc(describe(e)), 'Yes, add log', function () {
+    doSave('log.json', async function (cur) {
+      if (g.type === 'score' && resultsOf(cur).some(function (x) { return x.game === g.id && x.date === d && x.player === e.player; }))
+        throw new Error(e.player + ' already has a ' + g.name + ' score for ' + fmtDate(d) + '.');
+      cur.push(await seal(cur, e));
+    }, 'Log: ' + describe(e));
+  });
+}
+
+function vLog() {
+  var voided = voidedIds(LOG);
+  var h = '<p class="muted small">Every entry ever saved, newest first. Entries cannot be edited. A mistake is fixed by voiding it, which adds a new entry.</p>' +
+    '<div class="tbl"><table><tr><th>#</th><th>Date</th><th>Entry</th><th>Added by</th><th></th></tr>';
+  LOG.slice().reverse().forEach(function (e) {
+    var isVoided = e.type === 'result' && voided[e.id] !== undefined;
+    var what = e.type === 'void' ? body(e) : esc(gname(e.game)) + ': ' + esc(body(e));
+    h += '<tr' + (isVoided ? ' class="void"' : '') + '><td class="rk">' + e.id + '</td><td>' + fmtDate(e.date) + '</td><td>' + (e.type === 'void' ? esc(what) : what) +
+      '</td><td>' + esc(e.addedBy || '') + '<br><span class="muted small">' + fmtDateTime(e.addedAt) + '</span></td><td>' +
+      (e.type === 'result' && !isVoided ? '<button class="btn ghost small" onclick="voidEntry(' + e.id + ')">Void</button>' : (isVoided ? '<span class="muted small">Voided</span>' : '')) + '</td></tr>';
+  });
+  if (!LOG.length) h += '<tr><td colspan="5" class="muted">Nothing logged yet.</td></tr>';
+  return h + '</table></div>';
+}
+
+function voidEntry(id) {
+  var target = LOG.find(function (x) { return x.id === id; });
+  var reason = prompt('Why is entry #' + id + ' being voided?');
+  if (!reason || !reason.trim()) return;
+  var e = { type: 'void', voidId: id, reason: reason.trim(), date: ymd(new Date()) };
+  askConfirm('Void #' + id + ': ' + esc(describe(target)) + '<br><span class="muted">Reason: ' + esc(e.reason) + '</span>', 'Yes, void it', function () {
+    doSave('log.json', async function (cur) {
+      if (voidedIds(cur)[id] !== undefined) throw new Error('Entry #' + id + ' is already voided.');
+      cur.push(await seal(cur, e));
+    }, 'Log: ' + describe(e));
+  });
+}
+
+function vManage() {
+  return '<div class="card"><h2>Players</h2><p>' + (CONFIG.players.map(esc).join(', ') || '<span class="muted">None yet.</span>') + '</p>' +
+    '<div class="row"><div class="grow"><label>New player</label><input id="np" placeholder="Name"></div><button class="btn" onclick="addPlayer()">Add player</button></div></div>' +
+    '<div class="card"><h2>Games</h2><ul class="plain">' + CONFIG.games.map(function (g) { return '<li>' + esc(g.name) + ' <span class="muted">(' + (g.type === 'position' ? 'position-based' : 'score-based') + ')</span></li>'; }).join('') + '</ul>' +
+    '<div class="row"><div class="grow"><label>New game</label><input id="ng" placeholder="Name"></div>' +
+    '<div class="grow"><label>Type</label><select id="nt"><option value="position">Position (1st, 2nd, 3rd)</option><option value="score">Score</option></select></div>' +
+    '<button class="btn" onclick="addGame()">Add game</button></div></div>';
+}
+function addPlayer() {
+  var n = $('np').value.trim();
+  if (!n) return msg('Type a name.');
+  askConfirm('Add player: ' + esc(n), 'Yes, add player', function () {
+    doSave('config.json', function (cur) {
+      if (cur.players.some(function (p) { return p.toLowerCase() === n.toLowerCase(); })) throw new Error('That player already exists.');
+      cur.players.push(n);
+    }, 'Add player ' + n);
+  });
+}
+function addGame() {
+  var n = $('ng').value.trim(), t = $('nt').value, id = n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  if (!id) return msg('Type a game name.');
+  askConfirm('Add game: ' + esc(n) + ' (' + (t === 'position' ? 'position-based' : 'score-based') + ')', 'Yes, add game', function () {
+    doSave('config.json', function (cur) {
+      if (cur.games.some(function (g) { return g.id === id; })) throw new Error('That game already exists.');
+      cur.games.push({ id: id, name: n, type: t });
+    }, 'Add game ' + n);
+  });
+}
+
+function vSettings() {
+  return '<div class="card"><h2>Settings</h2><p class="muted small">Viewing needs nothing. Adding things needs the repo name and your own GitHub token. They stay in this browser only.</p>' +
+    '<div class="fields"><div><label>Repo (owner/name)</label><input id="cr" value="' + esc(CFG.repo) + '"></div>' +
+    '<div><label>Token</label><input id="ct" type="password" value="' + esc(CFG.token) + '"></div></div>' +
+    '<p style="margin-top:14px"><button class="btn" onclick="saveCfg()">Save settings</button></p></div>';
+}
+async function saveCfg() {
+  CFG.repo = $('cr').value.trim(); CFG.token = $('ct').value.trim();
+  ls('repo', CFG.repo); ls('token', CFG.token); LOGIN = '';
+  await load(); msg('Settings saved.'); render();
+}
+
+load().then(render);
+</script>
+</body>
+</html>
