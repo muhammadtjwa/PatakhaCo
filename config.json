@@ -1,7 +1,17 @@
 {
-  "players": [],
+  "players": [
+    "Palwashay"
+  ],
   "games": [
-    { "id": "thulla", "name": "Thulla", "type": "position" },
-    { "id": "krillion", "name": "Krillion", "type": "score" }
+    {
+      "id": "thulla",
+      "name": "Thulla",
+      "type": "position"
+    },
+    {
+      "id": "krillion",
+      "name": "Krillion",
+      "type": "score"
+    }
   ]
 }
