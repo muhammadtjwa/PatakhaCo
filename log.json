@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "type": "result",
+    "game": "thulla",
+    "date": "2026-12-11",
+    "positions": [
+      "Taqi",
+      "Palwashay",
+      "Noor"
+    ],
+    "id": 1,
+    "prev": "0",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-11T17:22:54.656Z",
+    "hash": "ebcecaec8adfb9361943bdad3916ba6c441ce234bbc64bae2e920cf808de79cf"
+  }
+]
