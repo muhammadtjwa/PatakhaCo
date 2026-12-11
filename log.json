@@ -13,5 +13,20 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-11T17:22:54.656Z",
     "hash": "ebcecaec8adfb9361943bdad3916ba6c441ce234bbc64bae2e920cf808de79cf"
+  },
+  {
+    "type": "result",
+    "game": "thulla",
+    "date": "2026-12-11",
+    "positions": [
+      "Hiba",
+      "Palwashay",
+      "Annas"
+    ],
+    "id": 2,
+    "prev": "ebcecaec8adfb9361943bdad3916ba6c441ce234bbc64bae2e920cf808de79cf",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-11T17:23:32.962Z",
+    "hash": "67451eccaef57baf08d207c915666c9a9047ad03e9baa1274b8a5c20289e14a4"
   }
 ]
