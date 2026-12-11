@@ -28,5 +28,20 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-11T17:23:32.962Z",
     "hash": "67451eccaef57baf08d207c915666c9a9047ad03e9baa1274b8a5c20289e14a4"
+  },
+  {
+    "type": "result",
+    "game": "thulla",
+    "date": "2026-12-11",
+    "positions": [
+      "Hiba",
+      "Palwashay",
+      "Taqi"
+    ],
+    "id": 3,
+    "prev": "67451eccaef57baf08d207c915666c9a9047ad03e9baa1274b8a5c20289e14a4",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-11T17:25:02.999Z",
+    "hash": "5e56c9122a76d833184aac5f4bb9fcdc1f6172b501969cc936ce8f7e197e157f"
   }
 ]
