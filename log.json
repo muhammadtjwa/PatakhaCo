@@ -151,5 +151,17 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-12T05:44:23.132Z",
     "hash": "61b4dc2da3b8f5b7d2ae4635a8b903eafd27f7de588a31e5ad517cd85103b7d0"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-12",
+    "player": "Hiba",
+    "score": 150,
+    "id": 13,
+    "prev": "61b4dc2da3b8f5b7d2ae4635a8b903eafd27f7de588a31e5ad517cd85103b7d0",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-12T05:44:38.315Z",
+    "hash": "e1ba7b6afded23b55ee84cab5cb5c223e221e5b81873405a25cc8853a273c8f9"
   }
 ]
