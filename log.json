@@ -259,5 +259,17 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-13T08:29:00.439Z",
     "hash": "3c99e70b764d4b23daca33656c4704cffb72f49e12d9d7bfb2b8350fb6933220"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-13",
+    "player": "Palwashay",
+    "score": 330,
+    "id": 22,
+    "prev": "3c99e70b764d4b23daca33656c4704cffb72f49e12d9d7bfb2b8350fb6933220",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-13T08:29:27.920Z",
+    "hash": "d9ab38ff59900a64cc372df10d15e97f0d11df1cb328aa1b4e25fb9fcb23b9ac"
   }
 ]
