@@ -319,5 +319,17 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-13T08:32:01.875Z",
     "hash": "a9120db753a3412e75eb904a1468770041b313bd9ba2883438e7e8f5817f8bad"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-13",
+    "player": "Taqi",
+    "score": 385,
+    "id": 27,
+    "prev": "a9120db753a3412e75eb904a1468770041b313bd9ba2883438e7e8f5817f8bad",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-13T08:35:41.340Z",
+    "hash": "18776058e886e6d2a88366c0e27191f1bc2913242bc140373a056dc129349a1a"
   }
 ]
