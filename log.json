@@ -442,5 +442,20 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-14T13:01:15.425Z",
     "hash": "ea4846a6ad7509c9087bed6067a41ecea608302d47bb906f4770ca32f5a5a2a6"
+  },
+  {
+    "type": "result",
+    "game": "thulla",
+    "date": "2026-12-14",
+    "positions": [
+      "Annas",
+      "Omer",
+      "Yasir"
+    ],
+    "id": 37,
+    "prev": "ea4846a6ad7509c9087bed6067a41ecea608302d47bb906f4770ca32f5a5a2a6",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-14T14:24:32.074Z",
+    "hash": "c4b27364d14fb72c25537dc4bbad443d1790d0abbc01f96047a0b2df708701b0"
   }
 ]
