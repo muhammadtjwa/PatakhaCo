@@ -457,5 +457,20 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-14T14:24:32.074Z",
     "hash": "c4b27364d14fb72c25537dc4bbad443d1790d0abbc01f96047a0b2df708701b0"
+  },
+  {
+    "type": "result",
+    "game": "thulla",
+    "date": "2026-12-15",
+    "positions": [
+      "Hiba",
+      "Palwashay",
+      "Shahnimroz"
+    ],
+    "id": 38,
+    "prev": "c4b27364d14fb72c25537dc4bbad443d1790d0abbc01f96047a0b2df708701b0",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-15T10:54:31.988Z",
+    "hash": "d3b86ef18037123fbc28577c3f4b807a7bbdced2cc6fcaf87e7b55d2bc30b57b"
   }
 ]
