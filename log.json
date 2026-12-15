@@ -502,5 +502,20 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-15T10:56:54.015Z",
     "hash": "c10ca1c3a983dcf6c5ba6ebed2ff9476eb9d0365be506c7a2080bd670b1557ba"
+  },
+  {
+    "type": "result",
+    "game": "thulla",
+    "date": "2026-12-15",
+    "positions": [
+      "Hiba",
+      "Taqi",
+      "Noor"
+    ],
+    "id": 41,
+    "prev": "c10ca1c3a983dcf6c5ba6ebed2ff9476eb9d0365be506c7a2080bd670b1557ba",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-15T10:57:56.381Z",
+    "hash": "24d907000f543e938755313cc48ee2c469b5979e3c7e3861b70cfa1e9ff94e6d"
   }
 ]
