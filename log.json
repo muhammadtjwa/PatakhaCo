@@ -487,5 +487,20 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-15T10:56:28.543Z",
     "hash": "34edbfbf42159613870f5cd83e38f1e1647db35d570cc425928c3ccfb8557261"
+  },
+  {
+    "type": "result",
+    "game": "thulla",
+    "date": "2026-12-15",
+    "positions": [
+      "Hiba",
+      "Annas",
+      "Noor"
+    ],
+    "id": 40,
+    "prev": "34edbfbf42159613870f5cd83e38f1e1647db35d570cc425928c3ccfb8557261",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-15T10:56:54.015Z",
+    "hash": "c10ca1c3a983dcf6c5ba6ebed2ff9476eb9d0365be506c7a2080bd670b1557ba"
   }
 ]
