@@ -472,5 +472,20 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-15T10:54:31.988Z",
     "hash": "d3b86ef18037123fbc28577c3f4b807a7bbdced2cc6fcaf87e7b55d2bc30b57b"
+  },
+  {
+    "type": "result",
+    "game": "thulla",
+    "date": "2026-12-15",
+    "positions": [
+      "Noor",
+      "Annas",
+      "Palwashay"
+    ],
+    "id": 39,
+    "prev": "d3b86ef18037123fbc28577c3f4b807a7bbdced2cc6fcaf87e7b55d2bc30b57b",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-15T10:56:28.543Z",
+    "hash": "34edbfbf42159613870f5cd83e38f1e1647db35d570cc425928c3ccfb8557261"
   }
 ]
