@@ -826,5 +826,20 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-17T10:38:49.385Z",
     "hash": "1aa13b1b7b1a7b0157c58d8fec66782a265c6f58908ceafe6463f4cd25e7b487"
+  },
+  {
+    "type": "result",
+    "game": "thulla",
+    "date": "2026-12-17",
+    "positions": [
+      "Palwashay",
+      "Taqi",
+      "Noor"
+    ],
+    "id": 67,
+    "prev": "1aa13b1b7b1a7b0157c58d8fec66782a265c6f58908ceafe6463f4cd25e7b487",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-17T10:47:08.523Z",
+    "hash": "6003eb8abc4b66e7513e74a67881d146f95f37bb5956abf2bfd2336b96e12560"
   }
 ]
