@@ -721,5 +721,17 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-17T09:59:26.614Z",
     "hash": "7b0f9d639290a8d35a1fcca4ed27ecdff98e0ae9b8c7a36ad101222913e7572c"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-16",
+    "player": "Annas",
+    "score": 360,
+    "id": 59,
+    "prev": "7b0f9d639290a8d35a1fcca4ed27ecdff98e0ae9b8c7a36ad101222913e7572c",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-17T10:00:46.385Z",
+    "hash": "c6c83504de10cec5564e153acfe6457d5a6f64e7df60660da1ae6cdd717e7823"
   }
 ]
