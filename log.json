@@ -577,5 +577,17 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-17T09:50:17.341Z",
     "hash": "9da5152ced28fb4a69112af8190e2a7da31e14219fbaa9bfc228e0c5185d65ef"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-17",
+    "player": "Omer",
+    "score": 470,
+    "id": 47,
+    "prev": "9da5152ced28fb4a69112af8190e2a7da31e14219fbaa9bfc228e0c5185d65ef",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-17T09:50:39.563Z",
+    "hash": "7471adde9659b9e5edc42db3f22d5b2f0c444d3142c6162f5661d5c74b8f3798"
   }
 ]
