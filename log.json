@@ -697,5 +697,17 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-17T09:58:53.130Z",
     "hash": "cab6291e09139dc64c6e45b31a5a6caf29daa605c08c1417cdb0ca592c1ab518"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-16",
+    "player": "Shahnimroz",
+    "score": 420,
+    "id": 57,
+    "prev": "cab6291e09139dc64c6e45b31a5a6caf29daa605c08c1417cdb0ca592c1ab518",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-17T09:59:10.230Z",
+    "hash": "f71578a530626a11ef37833b72c24d67f02835a4ee0314bde4672aa4ac398339"
   }
 ]
