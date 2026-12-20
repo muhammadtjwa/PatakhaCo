@@ -961,5 +961,20 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-18T17:24:40.639Z",
     "hash": "5f3e85d2fc2c6f6a6df23b7d079bdfadde84573588180f331223b02754c4efd9"
+  },
+  {
+    "type": "result",
+    "game": "thulla",
+    "date": "2026-12-18",
+    "positions": [
+      "Shahnimroz",
+      "Annas",
+      "Noor"
+    ],
+    "id": 78,
+    "prev": "5f3e85d2fc2c6f6a6df23b7d079bdfadde84573588180f331223b02754c4efd9",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-20T06:39:16.280Z",
+    "hash": "baeb62c71c444f1b00aaca5c9927b6a381d414ae63f848a59742a80ad49bf470"
   }
 ]
