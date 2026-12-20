@@ -1072,5 +1072,17 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-20T07:10:32.488Z",
     "hash": "21c89909eb5ddf283895a5f92212588b0665b8b7adf20066663c76108c4847ed"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-19",
+    "player": "Yasir",
+    "score": 440,
+    "id": 87,
+    "prev": "21c89909eb5ddf283895a5f92212588b0665b8b7adf20066663c76108c4847ed",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-20T07:10:57.386Z",
+    "hash": "9b5303aac1d1c0598e82b51e9e3c141c0ea51f1db7a87d000d601c017b1558e5"
   }
 ]
