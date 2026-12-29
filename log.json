@@ -1275,5 +1275,101 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-21T17:55:28.351Z",
     "hash": "6075e4de58d80e8489b8495862cef94b027fb3d4767bbd9033dd337f294486b7"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-22",
+    "player": "Palwashay",
+    "score": 445,
+    "id": 104,
+    "prev": "6075e4de58d80e8489b8495862cef94b027fb3d4767bbd9033dd337f294486b7",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-29T10:36:36.629Z",
+    "hash": "a6bdfa5baf2f7cab850f32d1c04830d51e2d1748689c9ddd059d603bfcc613bf"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-22",
+    "player": "Taqi",
+    "score": 495,
+    "id": 105,
+    "prev": "a6bdfa5baf2f7cab850f32d1c04830d51e2d1748689c9ddd059d603bfcc613bf",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-29T10:36:36.630Z",
+    "hash": "92b67a91ece29428d67c86ef9d42a7f14000bb1498b365e4756a4c965bcbd97e"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-22",
+    "player": "Hiba",
+    "score": 495,
+    "id": 106,
+    "prev": "92b67a91ece29428d67c86ef9d42a7f14000bb1498b365e4756a4c965bcbd97e",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-29T10:36:36.630Z",
+    "hash": "3be57d9ff766eda2d47951f2bfdd56d4361a2c2a1a24e93a57dd24667f538fb7"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-22",
+    "player": "Annas",
+    "score": 520,
+    "id": 107,
+    "prev": "3be57d9ff766eda2d47951f2bfdd56d4361a2c2a1a24e93a57dd24667f538fb7",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-29T10:36:36.630Z",
+    "hash": "a46d6ae57d1ab273a6dfc93d8b04b45db5dda1af5bc8a10f63b45df4c1c8c075"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-22",
+    "player": "Shahnimroz",
+    "score": 495,
+    "id": 108,
+    "prev": "a46d6ae57d1ab273a6dfc93d8b04b45db5dda1af5bc8a10f63b45df4c1c8c075",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-29T10:36:36.630Z",
+    "hash": "ead3a6f871109e207d57609603a122d6bbbd1f9d03a20ed44006428b203b0f59"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-22",
+    "player": "Noor",
+    "score": 305,
+    "id": 109,
+    "prev": "ead3a6f871109e207d57609603a122d6bbbd1f9d03a20ed44006428b203b0f59",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-29T10:36:36.630Z",
+    "hash": "7d07c1640f128587571dc4634a78bd0a07d6a689eb9779c237ad28229477561e"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-22",
+    "player": "Yasir",
+    "score": 470,
+    "id": 110,
+    "prev": "7d07c1640f128587571dc4634a78bd0a07d6a689eb9779c237ad28229477561e",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-29T10:36:36.630Z",
+    "hash": "79f6b403589522ed579e7fa3fc771848b95c96a8c172e60a2bef82be5a0da501"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-22",
+    "player": "Omer",
+    "score": 495,
+    "id": 111,
+    "prev": "79f6b403589522ed579e7fa3fc771848b95c96a8c172e60a2bef82be5a0da501",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-29T10:36:36.630Z",
+    "hash": "5dab09069052ef0f9c8e1acb9e00102bc63bba3c49734cf6704a0e677668c3dc"
   }
 ]
