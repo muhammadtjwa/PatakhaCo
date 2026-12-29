@@ -1923,5 +1923,77 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-29T10:47:51.634Z",
     "hash": "3eeb2695618fc0836f42985977e8e94e94807561d5cb847627e90d3d5c4d82df"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-29",
+    "player": "Palwashay",
+    "score": 585,
+    "id": 158,
+    "prev": "3eeb2695618fc0836f42985977e8e94e94807561d5cb847627e90d3d5c4d82df",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-29T10:49:34.414Z",
+    "hash": "edc75acd915c1a63adbd411395a6cbae46328f4286fbf86604cac6bb74fc9f8f"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-29",
+    "player": "Taqi",
+    "score": 410,
+    "id": 159,
+    "prev": "edc75acd915c1a63adbd411395a6cbae46328f4286fbf86604cac6bb74fc9f8f",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-29T10:49:34.414Z",
+    "hash": "96079c7d17bf2320674c4721b25f84979365262e6804bbac239cf87457245e19"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-29",
+    "player": "Hiba",
+    "score": 445,
+    "id": 160,
+    "prev": "96079c7d17bf2320674c4721b25f84979365262e6804bbac239cf87457245e19",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-29T10:49:34.414Z",
+    "hash": "d0ac4858d9ea0b11674c2c84b57f3139bc3962813e96a536d8574f9094aac81f"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-29",
+    "player": "Annas",
+    "score": 515,
+    "id": 161,
+    "prev": "d0ac4858d9ea0b11674c2c84b57f3139bc3962813e96a536d8574f9094aac81f",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-29T10:49:34.414Z",
+    "hash": "b263e0bd2c27f40333908a4bdd5a0d268b647043dd48a170786744cf0fe83bfb"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-29",
+    "player": "Noor",
+    "score": 390,
+    "id": 162,
+    "prev": "b263e0bd2c27f40333908a4bdd5a0d268b647043dd48a170786744cf0fe83bfb",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-29T10:49:34.415Z",
+    "hash": "a82ad3a1f6eb9b927134ac355f2c712128ab15cfeff6de7055d0da3e78684e1c"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-29",
+    "player": "Yasir",
+    "score": 470,
+    "id": 163,
+    "prev": "a82ad3a1f6eb9b927134ac355f2c712128ab15cfeff6de7055d0da3e78684e1c",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-29T10:49:34.415Z",
+    "hash": "8d86fdbfdcf3f65c9af234a9050548a8152d28906488b606f2c1d50ec6f3a5e8"
   }
 ]
