@@ -55,11 +55,12 @@
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; margin-bottom: 14px; }
   .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
   label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
-  select, input {
+  select, input, textarea {
     width: 100%; font: inherit; color: var(--text); background: #131823; border: 1px solid var(--line);
     border-radius: 10px; padding: 9px 11px; min-height: 42px;
   }
-  select:focus, input:focus { outline: 2px solid rgba(207, 85, 96, 0.55); outline-offset: 1px; }
+  textarea { min-height: 120px; resize: vertical; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; }
+  select:focus, input:focus, textarea:focus { outline: 2px solid rgba(207, 85, 96, 0.55); outline-offset: 1px; }
   .btn { font: inherit; cursor: pointer; border: 0; border-radius: 10px; padding: 10px 16px; background: var(--red); color: #fff; }
   .btn:hover { background: var(--red2); }
   .btn:disabled { background: var(--panel2); color: var(--muted); cursor: default; }
@@ -89,7 +90,10 @@
   ul.plain { margin: 0 0 12px; padding-left: 1.1em; }
 
   .overlay { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(7, 9, 13, 0.6); }
-  .dialog { width: min(420px, 100%); padding: 20px; background: rgba(30, 37, 56, 0.72); }
+  .dialog { width: min(440px, 100%); max-height: 88vh; overflow-y: auto; padding: 20px; background: rgba(30, 37, 56, 0.72); }
+  .lines > div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-top: 1px solid rgba(255,255,255,0.07); font-weight: 500; }
+  .lines .hd { font-weight: 650; border-top: 0; padding-top: 8px; }
+  .plist { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
   .dialog .entry { font-weight: 600; margin: 12px 0 16px; }
   .actions { display: flex; gap: 8px; }
 </style>
@@ -109,6 +113,9 @@
 <script>
 var CONFIG = { players: [], games: [] }, LOG = [], CHAIN = { ok: true, n: 0 };
 var view = 'board', addGid = null, addDate = '', LOGIN = '';
+var lg = { game: '', player: '', limit: 100 };
+/* Numbered games: which day is which puzzle number, and when a new one starts (UTC hour). 10:00 AM Pakistan = 05:00 UTC. */
+var DEFAULT_NUMBERING = { krillion: { date: '2026-12-29', number: 167, resetUtc: 5 } };
 var lb = { game: '', period: 'month', view: 'player', order: 'best', player: '', basis: 'total' };
 
 function $(id) { return document.getElementById(id); }
@@ -119,6 +126,15 @@ function pad(n) { return String(n).padStart(2, '0'); }
 function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
 function fmtDate(ds) { var p = ds.split('-'); return p[2] + '/' + p[1] + '/' + p[0].slice(2); }
 function fmtDateTime(iso) { var d = new Date(iso); return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + String(d.getFullYear()).slice(2) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function u(ds) { var p = ds.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+function utcYmd(ms) { var d = new Date(ms); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+function dayDiff(a, b) { return Math.round((u(b) - u(a)) / 86400000); }
+function gobj(id) { return CONFIG.games.find(function (x) { return x.id === id; }); }
+function numbering(g) { return g ? (g.numbered || DEFAULT_NUMBERING[g.id] || null) : null; }
+function todayFor(g) { var n = numbering(g); return n ? utcYmd(Date.now() - n.resetUtc * 3600000) : ymd(new Date()); }
+function numFor(g, ds) { var n = numbering(g); return n ? n.number + dayDiff(n.date, ds) : null; }
+function dateForNum(g, no) { var n = numbering(g); return utcYmd(u(n.date) + (no - n.number) * 86400000); }
+function resetLabel(n) { var h = (n.resetUtc + 5) % 24; return (h % 12 || 12) + ':00 ' + (h < 12 ? 'AM' : 'PM') + ' PKT'; }
 function ord(n) { return n === 1 ? '1st' : n === 2 ? '2nd' : '3rd'; }
 
 function guessRepo() {
@@ -232,15 +248,15 @@ function body(e) {
   if (e.type === 'void') return 'Voided #' + e.voidId + ' (' + e.reason + ')';
   return e.positions ? '1st ' + e.positions[0] + ', 2nd ' + e.positions[1] + ', 3rd ' + e.positions[2] : e.player + ' scored ' + e.score;
 }
-function describe(e) { return e.type === 'void' ? body(e) : gname(e.game) + ', ' + fmtDate(e.date) + ': ' + body(e); }
-function daysAgo(ds) {
-  var p = ds.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), t = new Date();
-  t = new Date(t.getFullYear(), t.getMonth(), t.getDate());
-  return Math.round((t - d) / 86400000);
+function gtitle(e) { var g = gobj(e.game), n = g && numFor(g, e.date); return gname(e.game) + (n ? ' #' + n : ''); }
+function describe(e) { return e.type === 'void' ? body(e) : gtitle(e) + ' (' + fmtDate(e.date) + '): ' + body(e); }
+function dupes(list, gid, date, players) {
+  var r = resultsOf(list);
+  return players.filter(function (p) { return r.some(function (x) { return x.game === gid && x.date === date && x.player === p; }); });
 }
-function inPeriod(ds, period) {
+function inPeriod(ds, period, ref) {
   if (period === 'all') return true;
-  var n = daysAgo(ds), lim = { day: 1, week: 7, month: 30 }[period];
+  var n = dayDiff(ds, ref), lim = { day: 1, week: 7, month: 30 }[period];
   return n >= 0 && n < lim;
 }
 function opts(list, sel, blank) {
@@ -266,9 +282,10 @@ function vBoard() {
   var g = CONFIG.games.find(function (x) { return x.id === lb.game; }) || CONFIG.games[0];
   lb.game = g.id;
   var isPos = g.type === 'position';
-  var list = resultsOf(LOG).filter(function (e) { return e.game === g.id && inPeriod(e.date, lb.period); });
+  var list = resultsOf(LOG).filter(function (e) { return e.game === g.id && inPeriod(e.date, lb.period, todayFor(g)); });
   var labels = { day: 'Day', week: 'Week', month: 'Month', all: 'All time' };
-  var caps = { day: 'Last 24 hours', week: 'Last 7 days', month: 'Last 30 days', all: 'Everything logged' };
+  var gn = numbering(g);
+  var caps = { day: gn ? g.name + ' #' + numFor(g, todayFor(g)) + ', new one at ' + resetLabel(gn) : 'Last 24 hours', week: 'Last 7 days', month: 'Last 30 days', all: 'Everything logged' };
 
   var h = '<div class="seg">' + Object.keys(labels).map(function (k) {
     return '<button class="' + (lb.period === k ? 'on' : '') + '" onclick="lb.period=\'' + k + '\';render()">' + labels[k] + '</button>';
@@ -311,71 +328,198 @@ function vBoard() {
     });
     if (lb.player) flat = flat.filter(function (r) { return r.p === lb.player; });
     flat.sort(function (a, b) { return (isPos ? a.v - b.v : b.v - a.v) * dir || (a.d < b.d ? 1 : a.d > b.d ? -1 : 0); });
-    head = '<th>#</th><th>Player</th><th class="n">' + (isPos ? 'Position' : 'Score') + '</th><th class="n">Date</th>';
+    head = '<th>#</th><th>Player</th><th class="n">' + (isPos ? 'Position' : 'Score') + '</th>' + (gn ? '<th class="n">No.</th>' : '') + '<th class="n">Date</th>';
     flat.forEach(function (r, i) {
-      rows += '<tr><td class="rk' + (i === 0 ? ' first' : '') + '">' + (i + 1) + '</td><td>' + esc(r.p) + '</td><td class="n">' + (isPos ? ord(r.v) : r.v) + '</td><td class="n">' + fmtDate(r.d) + '</td></tr>';
+      rows += '<tr><td class="rk' + (i === 0 ? ' first' : '') + '">' + (i + 1) + '</td><td>' + esc(r.p) + '</td><td class="n">' + (isPos ? ord(r.v) : r.v) + '</td>' + (gn ? '<td class="n">#' + numFor(g, r.d) + '</td>' : '') + '<td class="n">' + fmtDate(r.d) + '</td></tr>';
     });
   }
-  if (!rows) rows = '<tr><td colspan="6" class="muted">No results for this selection.</td></tr>';
+  if (!rows) rows = '<tr><td colspan="7" class="muted">No results for this selection.</td></tr>';
   return h + '<div class="tbl"><table><tr>' + head + '</tr>' + rows + '</table></div>' +
     (isPos ? '<p class="cap" style="margin-top:10px">Lower position is better. Only 1st, 2nd and 3rd are counted.</p>' : '');
 }
 
+function curGame() { return gobj(addGid) || CONFIG.games[0]; }
+function onNo() { var g = curGame(), v = parseInt($('an').value, 10); if (v > 0) { $('ad').value = dateForNum(g, v); addDate = $('ad').value; } }
+function onDate() { var g = curGame(), d = $('ad').value; if (d) { $('an').value = numFor(g, d); addDate = d; } }
+function pickGame(id) { addGid = id; addDate = ''; render(); }
+
 function vAdd() {
   if (!CONFIG.games.length) return '<div class="card">Add a game first.</div>';
   if (!CONFIG.players.length) return '<div class="card">Add some players first under Manage.</div>';
-  var g = CONFIG.games.find(function (x) { return x.id === addGid; }) || CONFIG.games[0];
+  var g = curGame();
   addGid = g.id;
-  var po = opts(CONFIG.players, '', 'Choose...');
-  var h = '<div class="card"><h2>Add result</h2><div class="fields">' +
-    '<div><label>Game</label><select onchange="addDate=$(\'ad\').value;addGid=this.value;render()">' + opts(CONFIG.games.map(function (x) { return [x.id, x.name]; }), g.id) + '</select></div>' +
-    '<div><label>Date</label><input type="date" id="ad" value="' + (addDate || ymd(new Date())) + '"></div>';
+  var n = numbering(g), d = addDate || todayFor(g);
+  var gsel = '<div><label>Game</label><select onchange="pickGame(this.value)">' + opts(CONFIG.games.map(function (x) { return [x.id, x.name]; }), g.id) + '</select></div>';
+
   if (g.type === 'position') {
-    h += '<div><label>1st</label><select id="p1">' + po + '</select></div><div><label>2nd</label><select id="p2">' + po + '</select></div><div><label>3rd</label><select id="p3">' + po + '</select></div>';
-  } else {
-    h += '<div><label>Player</label><select id="p1">' + po + '</select></div><div><label>Score</label><input type="number" id="sc" inputmode="numeric"></div>';
+    var po = opts(CONFIG.players, '', 'Choose...');
+    return '<div class="card"><h2>Add result</h2><div class="fields">' + gsel +
+      '<div><label>Date</label><input type="date" id="ad" value="' + d + '"></div>' +
+      '<div><label>1st</label><select id="p1">' + po + '</select></div><div><label>2nd</label><select id="p2">' + po + '</select></div><div><label>3rd</label><select id="p3">' + po + '</select></div></div>' +
+      '<p style="margin-top:14px"><button class="btn" onclick="submitAdd()">Review result</button></p></div>';
   }
-  return h + '</div><p style="margin-top:14px"><button class="btn" onclick="submitAdd()">Review result</button></p></div>';
+
+  var h = '<div class="card"><h2>Add scores</h2><div class="fields">' + gsel +
+    (n ? '<div><label>' + esc(g.name) + ' no.</label><input type="number" id="an" inputmode="numeric" value="' + numFor(g, d) + '" oninput="onNo()"></div>' : '') +
+    '<div><label>Date</label><input type="date" id="ad" value="' + d + '" onchange="onDate()"></div></div>' +
+    (n ? '<p class="cap" style="margin-top:10px">Today is ' + esc(g.name) + ' #' + numFor(g, todayFor(g)) + '. A new one starts at ' + resetLabel(n) + '.</p>' : '') +
+    '<p class="muted small" style="margin:12px 0 8px">Fill in the scores you have and leave the rest empty. Each score is saved as its own entry.</p><div class="plist">';
+  CONFIG.players.forEach(function (p, i) {
+    h += '<div><label>' + esc(p) + '</label><input type="number" id="s' + i + '" inputmode="numeric"></div>';
+  });
+  h += '</div><p style="margin-top:14px"><button class="btn" onclick="submitBatch()">Review scores</button></p></div>';
+
+  h += '<div class="card"><h2>Paste many days at once</h2><p class="muted small">One line per score, like <code>155 Alex 420</code>, or one line per day, like <code>155: Alex 420, Sam 515, Jo 610</code>.' +
+    (n ? ' Use the ' + esc(g.name) + ' number' : ' Start each line with the date') + ' (or a date like 17/12/26). Names must match your players.</p>' +
+    '<textarea id="paste" placeholder="155: Alex 420, Sam 515&#10;156: Alex 390, Sam 470"></textarea><div id="pasteOut"></div>' +
+    '<p style="margin-top:12px"><button class="btn" onclick="submitPaste()">Review pasted scores</button></p></div>';
+  return h;
 }
 
 function submitAdd() {
-  var g = CONFIG.games.find(function (x) { return x.id === addGid; }), d = $('ad').value;
+  var g = curGame(), d = $('ad').value;
   if (!d) return msg('Pick a date.');
   addDate = d;
   var e = { type: 'result', game: g.id, date: d };
-  if (g.type === 'position') {
-    var ps = [$('p1').value, $('p2').value, $('p3').value];
-    if (ps.indexOf('') >= 0) return msg('Choose all three positions.');
-    if (new Set(ps).size < 3) return msg('The same person is chosen twice.');
-    e.positions = ps;
-  } else {
-    var p = $('p1').value, s = $('sc').value;
-    if (!p || s === '') return msg('Choose a player and enter a score.');
-    e.player = p; e.score = Number(s);
-  }
+  var ps = [$('p1').value, $('p2').value, $('p3').value];
+  if (ps.indexOf('') >= 0) return msg('Choose all three positions.');
+  if (new Set(ps).size < 3) return msg('The same person is chosen twice.');
+  e.positions = ps;
   msg('');
   askConfirm(esc(describe(e)), 'Yes, add log', function () {
-    doSave('log.json', async function (cur) {
-      if (g.type === 'score' && resultsOf(cur).some(function (x) { return x.game === g.id && x.date === d && x.player === e.player; }))
-        throw new Error(e.player + ' already has a ' + g.name + ' score for ' + fmtDate(d) + '.');
-      cur.push(await seal(cur, e));
-    }, 'Log: ' + describe(e));
+    doSave('log.json', async function (cur) { cur.push(await seal(cur, e)); }, 'Log: ' + describe(e));
   });
 }
 
-function vLog() {
-  var voided = voidedIds(LOG);
-  var h = '<p class="muted small">Every entry ever saved, newest first. Entries cannot be edited. A mistake is fixed by voiding it, which adds a new entry.</p>' +
-    '<div class="tbl"><table><tr><th>#</th><th>Date</th><th>Entry</th><th>Added by</th><th></th></tr>';
-  LOG.slice().reverse().forEach(function (e) {
-    var isVoided = e.type === 'result' && voided[e.id] !== undefined;
-    var what = e.type === 'void' ? body(e) : esc(gname(e.game)) + ': ' + esc(body(e));
-    h += '<tr' + (isVoided ? ' class="void"' : '') + '><td class="rk">' + e.id + '</td><td>' + fmtDate(e.date) + '</td><td>' + (e.type === 'void' ? esc(what) : what) +
-      '</td><td>' + esc(e.addedBy || '') + '<br><span class="muted small">' + fmtDateTime(e.addedAt) + '</span></td><td>' +
-      (e.type === 'result' && !isVoided ? '<button class="btn ghost small" onclick="voidEntry(' + e.id + ')">Void</button>' : (isVoided ? '<span class="muted small">Voided</span>' : '')) + '</td></tr>';
+function batchSummary(items, g) {
+  var byDate = {}, dates = [];
+  items.forEach(function (it) { if (!byDate[it.date]) { byDate[it.date] = []; dates.push(it.date); } byDate[it.date].push(it); });
+  dates.sort();
+  var h = '<div class="lines">';
+  dates.forEach(function (d) {
+    var n = numFor(g, d);
+    h += '<div class="hd"><span>' + esc(g.name) + (n ? ' #' + n : '') + '</span><span class="muted">' + fmtDate(d) + '</span></div>';
+    byDate[d].forEach(function (it) { h += '<div><span>' + esc(it.player) + '</span><span>' + it.score + '</span></div>'; });
   });
-  if (!LOG.length) h += '<tr><td colspan="5" class="muted">Nothing logged yet.</td></tr>';
-  return h + '</table></div>';
+  return h + '</div>';
+}
+
+function saveBatch(items, g, label) {
+  askConfirm(batchSummary(items, g), 'Yes, add ' + items.length + ' score' + (items.length > 1 ? 's' : ''), function () {
+    doSave('log.json', async function (cur) {
+      var clash = items.filter(function (it) { return dupes(cur, g.id, it.date, [it.player]).length; });
+      if (clash.length) throw new Error('Already has a score: ' + clash.map(function (c) { return c.player + ' (' + fmtDate(c.date) + ')'; }).join(', ') + '. Nothing was saved.');
+      for (var i = 0; i < items.length; i++) cur.push(await seal(cur, items[i]));
+    }, 'Log: ' + label + ' (' + items.length + ' scores)');
+  });
+}
+
+function submitBatch() {
+  var g = curGame(), d = $('ad').value;
+  if (!d) return msg('Pick a date.');
+  addDate = d;
+  var items = [], bad = false;
+  CONFIG.players.forEach(function (p, i) {
+    var v = $('s' + i).value.trim();
+    if (v === '') return;
+    if (isNaN(Number(v))) bad = true;
+    items.push({ type: 'result', game: g.id, date: d, player: p, score: Number(v) });
+  });
+  if (bad) return msg('One of the scores is not a number.');
+  if (!items.length) return msg('Enter at least one score.');
+  var dup = dupes(LOG, g.id, d, items.map(function (x) { return x.player; }));
+  if (dup.length) return msg(dup.join(', ') + (dup.length > 1 ? ' already have' : ' already has') + ' a score for this day. Void it in the Log first, or leave it empty.');
+  msg('');
+  var n = numFor(g, d);
+  saveBatch(items, g, g.name + (n ? ' #' + n : '') + ' ' + fmtDate(d));
+}
+
+function parsePaste(text, g) {
+  var out = [], errs = [], seen = {}, byLower = {}, n = numbering(g);
+  CONFIG.players.forEach(function (p) { byLower[p.toLowerCase()] = p; });
+  var maxNo = n ? numFor(g, todayFor(g)) : null, today = todayFor(g);
+  text.split(/\r?\n/).forEach(function (raw, i) {
+    var line = raw.replace(/\t+/g, ' ').trim();
+    if (!line) return;
+    var L = 'Line ' + (i + 1) + ': ';
+    var m = line.match(/^(\S+?):?\s+(.+)$/);
+    if (!m) { errs.push(L + 'could not read "' + raw.trim() + '"'); return; }
+    var k = m[1], date = null, dm;
+    if (/^\d+$/.test(k) && n) {
+      var no = +k;
+      if (no < 1 || no > maxNo) { errs.push(L + 'number ' + no + ' is not valid (today is #' + maxNo + ')'); return; }
+      date = dateForNum(g, no);
+    } else if ((dm = k.match(/^(\d{4})-(\d{2})-(\d{2})$/))) {
+      date = k;
+    } else if ((dm = k.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/))) {
+      var yy = dm[3].length === 2 ? 2000 + +dm[3] : +dm[3];
+      date = yy + '-' + pad(+dm[2]) + '-' + pad(+dm[1]);
+    } else { errs.push(L + 'start with a ' + (n ? 'number or ' : '') + 'date, not "' + k + '"'); return; }
+    if (isNaN(u(date)) || utcYmd(u(date)) !== date) { errs.push(L + '"' + k + '" is not a real date'); return; }
+    if (date > today) { errs.push(L + fmtDate(date) + ' is in the future'); return; }
+    m[2].split(/[,;]+/).forEach(function (chunk) {
+      chunk = chunk.trim();
+      if (!chunk) return;
+      var mm = chunk.match(/^(.+?)\s+(-?\d+(?:\.\d+)?)$/);
+      if (!mm) { errs.push(L + 'could not read "' + chunk + '" (expected: name score)'); return; }
+      var player = byLower[mm[1].trim().toLowerCase()];
+      if (!player) { errs.push(L + 'unknown player "' + mm[1].trim() + '"'); return; }
+      var key = date + '|' + player;
+      if (seen[key]) { errs.push(L + player + ' is listed twice for ' + fmtDate(date)); return; }
+      seen[key] = 1;
+      out.push({ type: 'result', game: g.id, date: date, player: player, score: Number(mm[2]) });
+    });
+  });
+  return { items: out, errs: errs };
+}
+
+function submitPaste() {
+  var g = curGame(), r = parsePaste($('paste').value, g);
+  var box = $('pasteOut');
+  if (!r.errs.length && !r.items.length) { box.innerHTML = '<div class="warn" style="margin-top:12px">Nothing to add yet. Paste some scores first.</div>'; return; }
+  var clash = [];
+  r.items.forEach(function (it) { if (dupes(LOG, g.id, it.date, [it.player]).length) clash.push('Already has a score: ' + it.player + ' on ' + fmtDate(it.date)); });
+  var errs = r.errs.concat(clash);
+  if (errs.length) {
+    box.innerHTML = '<div class="warn" style="margin-top:12px"><b>Fix these first. Nothing was added.</b><br>' + errs.slice(0, 30).map(esc).join('<br>') + (errs.length > 30 ? '<br>and ' + (errs.length - 30) + ' more' : '') + '</div>';
+    return;
+  }
+  box.innerHTML = '';
+  msg('');
+  r.items.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  saveBatch(r.items, g, g.name + ' pasted scores');
+}
+
+function vLog() {
+  var voided = voidedIds(LOG), byId = {};
+  LOG.forEach(function (e) { byId[e.id] = e; });
+  var shown = LOG.filter(function (e) {
+    var ref = e.type === 'void' ? byId[e.voidId] : e;
+    if (!ref) return true;
+    if (lg.game && ref.game !== lg.game) return false;
+    if (lg.player && !(ref.player === lg.player || (ref.positions && ref.positions.indexOf(lg.player) >= 0))) return false;
+    return true;
+  }).reverse();
+  var h = '<p class="muted small">Every entry ever saved, newest first. Entries cannot be edited. To fix a mistake, void the entry or use Correct, which adds new entries.</p>' +
+    '<div class="card"><div class="fields">' +
+    '<div><label>Game</label><select onchange="lg.game=this.value;lg.limit=100;render()">' + opts(CONFIG.games.map(function (x) { return [x.id, x.name]; }), lg.game, 'All games') + '</select></div>' +
+    '<div><label>Player</label><select onchange="lg.player=this.value;lg.limit=100;render()">' + opts(CONFIG.players, lg.player, 'All players') + '</select></div></div></div>' +
+    '<div class="tbl"><table><tr><th>#</th><th>Date</th><th>Entry</th><th>Added by</th><th></th></tr>';
+  shown.slice(0, lg.limit).forEach(function (e) {
+    var isVoided = e.type === 'result' && voided[e.id] !== undefined;
+    var what = e.type === 'void' ? esc(body(e)) : esc(gtitle(e)) + ': ' + esc(body(e));
+    var btns = '';
+    if (e.type === 'result' && !isVoided) {
+      if (e.score !== undefined) btns += '<button class="btn ghost small" onclick="correctEntry(' + e.id + ')">Correct</button> ';
+      btns += '<button class="btn ghost small" onclick="voidEntry(' + e.id + ')">Void</button>';
+    } else if (isVoided) btns = '<span class="muted small">Voided</span>';
+    h += '<tr' + (isVoided ? ' class="void"' : '') + '><td class="rk">' + e.id + '</td><td>' + fmtDate(e.date) + '</td><td>' + what +
+      '</td><td>' + esc(e.addedBy || '') + '<br><span class="muted small">' + fmtDateTime(e.addedAt) + '</span></td><td style="white-space:nowrap">' + btns + '</td></tr>';
+  });
+  if (!shown.length) h += '<tr><td colspan="5" class="muted">Nothing logged yet.</td></tr>';
+  h += '</table></div>';
+  if (shown.length > lg.limit) h += '<p style="margin-top:12px"><button class="btn ghost" onclick="lg.limit+=100;render()">Show more (' + (shown.length - lg.limit) + ' older)</button></p>';
+  return h;
 }
 
 function voidEntry(id) {
@@ -388,6 +532,23 @@ function voidEntry(id) {
       if (voidedIds(cur)[id] !== undefined) throw new Error('Entry #' + id + ' is already voided.');
       cur.push(await seal(cur, e));
     }, 'Log: ' + describe(e));
+  });
+}
+
+function correctEntry(id) {
+  var t = LOG.find(function (x) { return x.id === id; });
+  var v = prompt('New score for ' + t.player + ' (' + gtitle(t) + '). It is currently ' + t.score + ':');
+  if (v === null || v.trim() === '' || isNaN(Number(v))) return;
+  var ns = Number(v);
+  if (ns === t.score) return msg('That is the same score.');
+  var vo = { type: 'void', voidId: id, reason: 'Corrected ' + t.score + ' to ' + ns, date: ymd(new Date()) };
+  var ne = { type: 'result', game: t.game, date: t.date, player: t.player, score: ns };
+  askConfirm(esc(gtitle(t)) + ' (' + fmtDate(t.date) + ')<br>' + esc(t.player) + ': ' + t.score + ' &rarr; ' + ns, 'Yes, change it', function () {
+    doSave('log.json', async function (cur) {
+      if (voidedIds(cur)[id] !== undefined) throw new Error('Entry #' + id + ' is already voided.');
+      cur.push(await seal(cur, vo));
+      cur.push(await seal(cur, ne));
+    }, 'Log: corrected ' + describe(ne));
   });
 }
 
