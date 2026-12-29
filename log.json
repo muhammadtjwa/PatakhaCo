@@ -2007,5 +2007,17 @@
     "addedBy": "muhammadtjwa",
     "addedAt": "2026-12-29T10:58:58.379Z",
     "hash": "8dba91cbb0ceeeccc3873f813d6fb83aa72e7fc1f49c2380a569befb3f659721"
+  },
+  {
+    "type": "result",
+    "game": "krillion",
+    "date": "2026-12-29",
+    "player": "Shahnimroz",
+    "score": 440,
+    "id": 165,
+    "prev": "8dba91cbb0ceeeccc3873f813d6fb83aa72e7fc1f49c2380a569befb3f659721",
+    "addedBy": "muhammadtjwa",
+    "addedAt": "2026-12-29T11:28:58.322Z",
+    "hash": "714518a6ab32fb634ba6648de94e5c854ded82b53d987e29fb3ebdc3e7a1bd58"
   }
 ]
